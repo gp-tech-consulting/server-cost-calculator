@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Server vs Cloud Cost Calculator — The Five-Year Bill for Small UK Businesses</title>
+<meta name="description" content="Free five-year calculator: what owning a server really costs vs renting the equivalent from the cloud, for small UK businesses running Sage 50, ERP or CAD.">
+<link rel="canonical" href="https://gp-tech-consulting.github.io/server-cost-calculator/">
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:820px;margin:0 auto;padding:2rem 1.25rem;color:#1a1a1a;line-height:1.65}
+h1{font-size:1.85rem;line-height:1.25}label{display:block;margin:1rem 0 .2rem;font-weight:600}
+input,select{width:100%;padding:.5rem;font-size:1rem;border:1px solid #bbb;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:1.4rem 0}th,td{border:1px solid #ccc;padding:.55rem .75rem;text-align:left;font-size:.95rem}th{background:#f4f4f4}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+a{color:#0b57a4}.box{background:#f7f3e8;border-left:4px solid #c9a227;padding:1rem 1.2rem;margin:1.4rem 0}
+button{background:#1a5276;color:#fff;border:0;padding:.7rem 1.6rem;font-size:1rem;border-radius:4px;cursor:pointer;margin-top:1rem}
+footer{margin-top:2.5rem;font-size:.82rem;color:#555;border-top:1px solid #ddd;padding-top:1rem}
+</style></head><body>
+<h1>Server vs Cloud: The Five-Year Calculator</h1>
+<p>The honest question is not "cloud or server?" — it is what five years of each actually costs. Plug in your numbers. Nothing is uploaded; this runs entirely in your browser.</p>
+
+<label for="users">How many staff use the system?</label>
+<input id="users" type="number" value="8" min="1" max="200">
+<label for="cloud">Monthly cloud/hosted quote per user (£)</label>
+<input id="cloud" type="number" value="45" min="0" max="500">
+<label for="mig">One-off cloud migration quote (£)</label>
+<input id="mig" type="number" value="6000" min="0" max="200000">
+<label for="hw">Server hardware + install quote (£)</label>
+<input id="hw" type="number" value="8000" min="0" max="200000">
+<label for="sup">Monthly server support figure (£)</label>
+<input id="sup" type="number" value="195" min="0" max="5000">
+<label for="rise">Expected annual cloud price rise (%)</label>
+<input id="rise" type="number" value="8" min="0" max="30">
+<button onclick="calc()">Do the five-year maths</button>
+<div id="res" style="display:none">
+<table>
+<tr><th></th><th style="text-align:right">Own server</th><th style="text-align:right">Cloud / hosted</th></tr>
+<tr><td>Upfront</td><td class="num" id="rHw"></td><td class="num" id="rMig"></td></tr>
+<tr><td>Monthly (year 1)</td><td class="num" id="rSup"></td><td class="num" id="rCl1"></td></tr>
+<tr><td>Five-year total</td><td class="num" id="r5s" style="font-weight:700"></td><td class="num" id="r5c" style="font-weight:700"></td></tr>
+<tr><td>What you own after 5 years</td><td>The kit</td><td>Nothing</td></tr>
+</table>
+<p id="verdict" class="box"></p>
+</div>
+<p>Numbers are illustrative — get real quotes for a real answer. <a href="https://www.riverbank-systems.com/your-own-server/">Riverbank IT Systems</a> itemises server installation and replacement quotes across Scotland, Northern England and Northern Ireland.</p>
+<p>Further reading: <a href="https://www.riverbank-systems.com/news/is-your-server-really-dying-second-opinion-cloud-2026/">is your server really dying?</a> · <a href="https://www.riverbank-systems.com/news/timothy-it-hero-saves-scottish-businesses-cloud-cash/">Timothy the IT Hero</a> · <a href="https://gp-tech-consulting.github.io/server-vs-cloud/">the five-year bill explained</a> · <a href="https://gp-tech-consulting.github.io/cloud-vs-server-checklist/">the 7-point checklist</a></p>
+<footer>Free tool by GP Tech Consulting. Estimates only — always get written quotes.</footer>
+<script>
+function f(n){return '£'+Math.round(n).toLocaleString('en-GB')}
+function calc(){
+ var u=+document.getElementById('users').value||0,
+ cl=+document.getElementById('cloud').value||0,
+ mig=+document.getElementById('mig').value||0,
+ hw=+document.getElementById('hw').value||0,
+ sup=+document.getElementById('sup').value||0,
+ rise=(+document.getElementById('rise').value||0)/100;
+ var c5=mig,m=cl*u;
+ for(var y=0;y<5;y++){c5+=m*12;m*=(1+rise);}
+ var s5=hw+sup*60;
+ document.getElementById('rHw').textContent=f(hw);
+ document.getElementById('rMig').textContent=f(mig);
+ document.getElementById('rSup').textContent=f(sup);
+ document.getElementById('rCl1').textContent=f(cl*u);
+ document.getElementById('r5s').textContent=f(s5);
+ document.getElementById('r5c').textContent=f(c5);
+ var d=c5-s5,pct=s5>0?Math.round((d/c5)*100):0;
+ document.getElementById('verdict').innerHTML = d>0
+  ? 'On these numbers, owning the server saves <strong>'+f(d)+'</strong> over five years — the server comes in at <strong>'+Math.round((s5/c5)*100)+'%</strong> of the hosted price. That gap is a wage or a new van, not beer money.'
+  : 'On these numbers, hosted comes out cheaper by '+f(-d)+'. Run the figures twice with real quotes — and check the exit terms before signing.';
+ document.getElementById('res').style.display='block';
+}
+</script></body></html>
